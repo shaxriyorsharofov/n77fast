@@ -1,13 +1,16 @@
 from fastapi import FastAPI
-import book.models
-from database import engine
+from book.router import router as book_router
 
 app = FastAPI()
 
-
-book.models.Base.metadata.create_all(bind=engine)
-
+app.include_router(book_router, prefix='/book', tags=['book'])
 
 @app.get('/')
 def index():
     return {'msg': 'Main'}
+
+
+
+        
+        
+        
